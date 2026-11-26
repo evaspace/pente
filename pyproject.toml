@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pente"
+version = "0.1.0"
+description = "Variation tables (tableaux de variations) of sequences and functions as LaTeX arrays, signs computed by sympy"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Morgan Pierrefeu" }]
+requires-python = ">=3.8"
+dependencies = ["sympy>=1.12"]
+
+[project.scripts]
+pente = "pente:main"
+
+[project.urls]
+Homepage = "https://github.com/evaspace/pente"
+
+[tool.setuptools]
+py-modules = ["pente"]
