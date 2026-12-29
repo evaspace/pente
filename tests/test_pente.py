@@ -13,6 +13,19 @@ def cells(table):
     return [[c.strip() for c in row.split("&")] for row in body.split(r"\\ \hline")]
 
 
+class English(unittest.TestCase):
+    def test_same_tables(self):
+        self.assertEqual(pente.sequence("n/(n+1)", start=1, name="v_n"), pente.suite("n/(n+1)", debut=1, nom="v_n"))
+        self.assertEqual(pente.function("x*exp(-x)", 0), pente.fonction("x*exp(-x)", 0))
+
+    def test_same_options(self):
+        def out(*args):
+            return subprocess.run([sys.executable, pente.__file__, *args], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(out("n**2", "--sequence", "--start", "1", "--no-limit", "--name", "v_n"),
+                         out("n**2", "--suite", "--debut", "1", "--sans-limite", "--nom", "v_n"))
+        self.assertEqual(out("log(x)", "--from", "0", "--to", "9"), out("log(x)", "--de", "0", "--a", "9"))
+
+
 class Suite(unittest.TestCase):
     def test_sign_change(self):
         n, d, u = cells(pente.suite("n**2-4*n"))

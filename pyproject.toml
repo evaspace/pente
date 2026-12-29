@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pente"
-version = "0.1.0"
+version = "0.2.0"
 description = "Variation tables (tableaux de variations) of sequences and functions as LaTeX arrays, signs computed by sympy"
 readme = "README.md"
 license = { text = "MIT" }

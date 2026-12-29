@@ -4,15 +4,15 @@ The sign row and the arrows come from sympy, not from the author: the table cann
 Sequences: sign of u(n+1) - u(n) on the integers. Functions: sign of f'(x) between its zeros on an interval.
 Output renders in KaTeX and MathJax (no tkz-tab needed).
 
-    $ pente "n**2 - 4*n" --suite --debut 0
-    $ pente "x*exp(-x)" --de 0 --a oo
+    $ pente "n**2 - 4*n" --sequence --start 0
+    $ pente "x*exp(-x)" --from 0 --to oo
 """
 import argparse
 import sys
 
 import sympy as sp
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 n, x = sp.symbols("n x", real=True)
 ARROW = {1: r"\nearrow", -1: r"\searrow", 0: r"\longrightarrow"}
@@ -128,15 +128,25 @@ def fonction(expr, de=-sp.oo, a=sp.oo, nom="f(x)"):
                   [values[i] for i in keep], zeros=set(range(1, len(keep) - 1)))
 
 
+def sequence(expr, start=0, horizon=60, limit=True, name="u_n"):
+    """English name of `suite`."""
+    return suite(expr, start, horizon, limit, name)
+
+
+def function(expr, start=-sp.oo, end=sp.oo, name="f(x)"):
+    """English name of `fonction`."""
+    return fonction(expr, start, end, name)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="pente", description="Variation table (LaTeX array) of a sequence or a function.")
-    ap.add_argument("expr", help="u_n in n (with --suite) or f(x) in x, sympy syntax: n**2-4*n, x*exp(-x), log(x)")
-    ap.add_argument("--suite", action="store_true", help="sequence mode: sign of u(n+1)-u(n)")
-    ap.add_argument("--debut", type=int, default=0, help="first index of the sequence (default 0)")
-    ap.add_argument("--sans-limite", action="store_true", help="sequence: leave the +oo value cell empty")
-    ap.add_argument("--de", default="-oo", help="function: left end (default -oo)")
-    ap.add_argument("--a", default="oo", help="function: right end (default oo)")
-    ap.add_argument("--nom", help="name in the last row (default u_n or f(x))")
+    ap.add_argument("expr", help="u_n in n (with --sequence) or f(x) in x, sympy syntax: n**2-4*n, x*exp(-x), log(x)")
+    ap.add_argument("--sequence", "--suite", dest="suite", action="store_true", help="sequence mode: sign of u(n+1)-u(n)")
+    ap.add_argument("--start", "--debut", dest="debut", type=int, default=0, help="first index of the sequence (default 0)")
+    ap.add_argument("--no-limit", "--sans-limite", dest="sans_limite", action="store_true", help="sequence: leave the +oo value cell empty")
+    ap.add_argument("--from", "--de", dest="de", default="-oo", help="function: left end (default -oo)")
+    ap.add_argument("--to", "--a", dest="a", default="oo", help="function: right end (default oo)")
+    ap.add_argument("--name", "--nom", dest="nom", help="name in the last row (default u_n or f(x))")
     ap.add_argument("--dollars", action="store_true", help="wrap in $$ ... $$")
     args = ap.parse_args(argv)
     try:

@@ -6,7 +6,7 @@ The signs and the arrows come from sympy, so the table cannot contradict the com
 <img src="docs/sample.png" width="640" alt="Two variation tables rendered by KaTeX: u_n = n squared minus 4n decreases from 0 to minus 4 at n = 2 then increases to plus infinity; f(x) = x e to the minus x on 0 to plus infinity increases to e to the minus 1 at x = 1, where f prime is 0, then decreases to 0">
 
 ```bash
-$ pente "n**2-4*n" --suite
+$ pente "n**2-4*n" --sequence
 \begin{array}{c|ccccc} n & 0 &  & 2 &  & +\infty \\ \hline u_{n+1}-u_n &  & - &  & + &  \\ \hline u_n & 0 & \searrow & -4 & \nearrow & +\infty \end{array}
 ```
 
@@ -20,33 +20,40 @@ By [Morgan Pierrefeu](https://morgan.pierref.eu).
 pip install git+https://github.com/evaspace/pente
 ```
 
-## Use
-
-Sequence: sign of $u_{n+1}-u_n$ on the integers from `--debut`.
+Without installing anything, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-pente "n/(n+1)" --suite                    # increasing, limit 1
-pente "2**n/factorial(n)" --suite --debut 1  # constant from 1 to 2, then decreasing
-pente "Sum(1/k**2, (k, 1, n))" --suite --debut 1
+uvx --from git+https://github.com/evaspace/pente pente "x**3-3*x"
 ```
 
-Function: sign of $f'$ between its zeros on `]--de, --a[`, values or one-sided limits at the ends, `0` under each zero of $f'$.
+## Use
+
+Sequence: sign of $u_{n+1}-u_n$ on the integers from `--start`.
+
+```bash
+pente "n/(n+1)" --sequence                    # increasing, limit 1
+pente "2**n/factorial(n)" --sequence --start 1  # constant from 1 to 2, then decreasing
+pente "Sum(1/k**2, (k, 1, n))" --sequence --start 1
+```
+
+Function: sign of $f'$ between its zeros on `]--from, --to[`, values or one-sided limits at the ends, `0` under each zero of $f'$.
 
 ```bash
 pente "x**3-3*x"
-pente "log(x)/x" --de 0
-pente "x*exp(-x)" --de 0 --a oo --dollars   # wrapped in $$ ... $$
+pente "log(x)/x" --from 0
+pente "x*exp(-x)" --from 0 --to oo --dollars   # wrapped in $$ ... $$
 ```
 
-Expressions use sympy syntax (`**`, `exp`, `log`, `sqrt`, `factorial`, `Sum`). Options: `--nom` for the last row
-label, `--sans-limite` to leave the $+\infty$ cell empty.
+Expressions use sympy syntax (`**`, `exp`, `log`, `sqrt`, `factorial`, `Sum`). Options: `--name` for the last row
+label, `--no-limit` to leave the $+\infty$ cell empty. The French options (`--suite`, `--debut`, `--de`, `--a`,
+`--nom`, `--sans-limite`) still work.
 
 From Python:
 
 ```python
 import pente
-pente.suite("n**2-4*n")          # LaTeX string
-pente.fonction("x*exp(-x)", 0)   # left end 0, right end +oo
+pente.sequence("n**2-4*n")       # LaTeX string
+pente.function("x*exp(-x)", 0)   # left end 0, right end +oo
 ```
 
 ## How it decides
