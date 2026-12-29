@@ -103,7 +103,7 @@ def fonction(expr, de=-sp.oo, a=sp.oo, nom="f(x)"):
     de, a = sp.sympify(de), sp.sympify(a)
     fp = sp.simplify(sp.diff(f, x))
     zs = sp.solveset(sp.Eq(fp, 0), x, sp.Interval.open(de, a))
-    if not isinstance(zs, sp.FiniteSet):
+    if not isinstance(zs, sp.FiniteSet) and zs is not sp.S.EmptySet:
         raise ValueError(f"zeros of f' = {fp} on ]{de}, {a}[ are not a finite set: {zs}")
     pts = [de] + sorted(zs, key=float) + [a]
     signs = []

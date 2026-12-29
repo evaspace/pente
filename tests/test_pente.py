@@ -13,6 +13,13 @@ def cells(table):
     return [[c.strip() for c in row.split("&")] for row in body.split(r"\\ \hline")]
 
 
+class Monotonic(unittest.TestCase):
+    def test_derivative_without_zero(self):
+        self.assertEqual(cells(pente.fonction("log(x)", 0)),
+                         [["x", "0", "", r"+\infty"], ["f'(x)", "", "+", ""], ["f(x)", r"-\infty", r"\nearrow", r"+\infty"]])
+        self.assertIn(r"\searrow", pente.fonction("exp(-x)"))
+
+
 class English(unittest.TestCase):
     def test_same_tables(self):
         self.assertEqual(pente.sequence("n/(n+1)", start=1, name="v_n"), pente.suite("n/(n+1)", debut=1, nom="v_n"))
